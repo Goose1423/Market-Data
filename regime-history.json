@@ -1,0 +1,18 @@
+{
+ "days": [
+  {
+   "date": "2026-12-03",
+   "share": {
+    "early": 0.4,
+    "mid": 0.5,
+    "late": 0.0,
+    "rec": 0.25,
+    "stab": 0.25
+   }
+  }
+ ],
+ "sent": [
+  "early:watch",
+  "mid:watch"
+ ]
+}

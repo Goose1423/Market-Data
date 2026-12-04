@@ -1,0 +1,199 @@
+{
+ "type": "regime",
+ "version": 1,
+ "asOf": "2026-12-03",
+ "generated": "2026-12-04 14:20 UTC",
+ "stage": "slow",
+ "stageName": "Slowdown",
+ "overlay": "Stagflation",
+ "stageSet": "2026-12-04",
+ "nextInCycle": "rec",
+ "signals": [
+  {
+   "key": "trend",
+   "label": "S&P 500 against its 200-day average",
+   "group": "market",
+   "reading": "above a rising average",
+   "towards": [
+    "early",
+    "mid"
+   ]
+  },
+  {
+   "key": "drawdown",
+   "label": "S&P 500 fall from its 12-month high",
+   "group": "market",
+   "reading": "-5.3%",
+   "towards": []
+  },
+  {
+   "key": "higher_low",
+   "label": "Rebound from the low after a fall",
+   "group": "market",
+   "reading": "7% above the 6-month low (deepest fall -12%)",
+   "towards": []
+  },
+  {
+   "key": "breadth",
+   "label": "Average share vs big companies, 3 months",
+   "group": "market",
+   "reading": "+4.4 pts",
+   "towards": [
+    "early",
+    "stab"
+   ]
+  },
+  {
+   "key": "defensive",
+   "label": "Defensive vs cyclical shares, 3 months",
+   "group": "market",
+   "reading": "+3.9 pts (staples minus discretionary)",
+   "towards": [
+    "rec",
+    "slow"
+   ]
+  },
+  {
+   "key": "commod",
+   "label": "Commodities vs shares, 3 months",
+   "group": "market",
+   "reading": "-1.5 pts",
+   "towards": []
+  },
+  {
+   "key": "copper_gold",
+   "label": "Copper vs gold, 3 months",
+   "group": "market",
+   "reading": "+1.7%",
+   "towards": []
+  },
+  {
+   "key": "vix",
+   "label": "Volatility (VIX), 20-day average",
+   "group": "market",
+   "reading": "23.1",
+   "towards": []
+  },
+  {
+   "key": "esi",
+   "label": "Euro-area economic sentiment, 3-month change",
+   "group": "economy",
+   "reading": "96.7 (+1.0)",
+   "towards": []
+  },
+  {
+   "key": "hicp",
+   "label": "Euro-area core inflation, 3-month change",
+   "group": "economy",
+   "reading": "2.3% (-0.1)",
+   "towards": []
+  }
+ ],
+ "transitions": {
+  "early": {
+   "name": "Recovery",
+   "fired": [
+    "trend",
+    "breadth"
+   ],
+   "of": 5,
+   "share": 0.4,
+   "economy": 0,
+   "economyOf": 1,
+   "next": false,
+   "daysHeld": 0,
+   "status": "watch"
+  },
+  "mid": {
+   "name": "Expansion",
+   "fired": [
+    "trend"
+   ],
+   "of": 2,
+   "share": 0.5,
+   "economy": 0,
+   "economyOf": 0,
+   "next": false,
+   "daysHeld": 1,
+   "status": "watch"
+  },
+  "late": {
+   "name": "Late expansion",
+   "fired": [],
+   "of": 3,
+   "share": 0.0,
+   "economy": 0,
+   "economyOf": 1,
+   "next": false,
+   "daysHeld": 0,
+   "status": "none"
+  },
+  "rec": {
+   "name": "Contraction",
+   "fired": [
+    "defensive"
+   ],
+   "of": 4,
+   "share": 0.25,
+   "economy": 0,
+   "economyOf": 0,
+   "next": true,
+   "daysHeld": 0,
+   "status": "none"
+  },
+  "stab": {
+   "name": "Stabilisation",
+   "fired": [
+    "breadth"
+   ],
+   "of": 4,
+   "share": 0.25,
+   "economy": 0,
+   "economyOf": 1,
+   "next": false,
+   "daysHeld": 0,
+   "status": "none"
+  }
+ },
+ "alerts": [
+  {
+   "key": "early:watch",
+   "level": "watch",
+   "text": "Watch: Slowdown → Recovery — 2 of 5 signals (trend, breadth)"
+  },
+  {
+   "key": "mid:watch",
+   "level": "watch",
+   "text": "Watch: Slowdown → Expansion — 1 of 2 signals (trend)"
+  }
+ ],
+ "newAlerts": [
+  {
+   "key": "early:watch",
+   "level": "watch",
+   "text": "Watch: Slowdown → Recovery — 2 of 5 signals (trend, breadth)"
+  },
+  {
+   "key": "mid:watch",
+   "level": "watch",
+   "text": "Watch: Slowdown → Expansion — 1 of 2 signals (trend)"
+  }
+ ],
+ "blackrock": {
+  "edition": "2026-11-16",
+  "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
+ },
+ "errors": [
+  "hy: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "curve: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "bei: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T5YIE: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "sahm: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "unrate: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "core: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
+  "ff: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n"
+ ],
+ "monthly": false,
+ "note": "Signals from market and public economic data. BlackRock is context only and is not counted."
+}
