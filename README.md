@@ -15,6 +15,6 @@ Source: Yahoo Finance, for the adviser's own information. Past performance is no
 - `regime.json`: today's early-warning signals for each change of phase in the economic cycle (shares, credit spreads, yield curve, volatility, commodities, inflation expectations, jobless claims, unemployment, inflation, policy rates, US activity, euro-area sentiment and inflation), and the status of each possible next phase: watch, first switch or full switch.
 - `regime-config.json`: the phase we are in now, set by the adviser, plus BlackRock's latest view as context (never counted in the signals).
 - `regime-history.json`: the daily record the script uses to check how long a signal has held.
-- `regime_fetch.py` and `.github/workflows/regime.yml`: run every weekday evening after the market data. New alerts, sharp one-week moves and a monthly check of the economic data are posted as an issue here, which GitHub e-mails to the owner.
+- `regime_fetch.py` and `.github/workflows/regime.yml`: run every weekday evening after the market data. ORBIS reads `regime.json` and shows the alerts in its Regime tab; nothing is e-mailed.
 
 Sources: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), Eurostat. Public data only; nothing client-related.

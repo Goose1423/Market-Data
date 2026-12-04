@@ -1,7 +1,6 @@
 name: Regime watch
 # Weekday evenings after the market data update (22:45 UTC), whenever the script or the phase setting changes,
-# and on demand from the Actions tab. New alerts, and the monthly economic check on the first trading day of a
-# month, are posted as an issue in this repository, which GitHub e-mails to the owner.
+# and on demand from the Actions tab. ORBIS reads regime.json and shows the alerts itself (adviser, 4 Dec 2026: no e-mails).
 on:
   schedule:
     - cron: '45 22 * * 1-5'
@@ -11,7 +10,6 @@ on:
     paths: ['regime_fetch.py', 'regime-config.json', '.github/workflows/regime.yml']
 permissions:
   contents: write
-  issues: write
 concurrency:
   group: market-data
   cancel-in-progress: false
@@ -43,10 +41,3 @@ jobs:
           git diff --cached --quiet && { echo 'No change'; exit 0; }
           git commit -m "Regime watch $(python3 -c "import json; print(json.load(open('regime.json'))['asOf'])")"
           git push
-      - name: E-mail alerts (as an issue)
-        if: steps.run.outputs.new != '0' || steps.run.outputs.monthly == 'yes'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh label create regime-alert --color ff4713 --description 'ORBIS regime watch' 2>/dev/null || true
-          gh issue create --title "$(cat regime-issue-title.txt)" --body-file regime-issue.md --label regime-alert --assignee "${{ github.repository_owner }}"

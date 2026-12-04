@@ -125,8 +125,8 @@ def build():
 def signals(D):
     """Each signal: key, label, group (market / economy), reading text, and the phases it points towards."""
     S = []
-    def add(key, label, group, reading, towards, ok=True):
-        S.append({'key': key, 'label': label, 'group': group, 'reading': reading, 'towards': sorted(towards) if ok else []})
+    def add(key, label, group, reading, towards, ok=True, value=None):
+        S.append({'key': key, 'label': label, 'group': group, 'reading': reading, 'towards': sorted(towards) if ok else [], 'value': value})
     if 'spx' in D:
         s = D['spx']; p, m200 = last(s), ma(s, 200); slope = ma(s, 200) - st.mean(v for _, v in s[-220:-20])
         dd = (p / hi(s, 252) - 1) * 100; up_from_low = (p / lo(s, 126) - 1) * 100; deep = (lo(s, 126) / hi(s, 252) - 1) * 100
@@ -134,14 +134,15 @@ def signals(D):
         if p < m200 and slope < 0: t |= {'slow', 'rec'}
         if p > m200 and slope > 0: t |= {'early', 'mid'}
         add('trend', 'S&P 500 against its 200-day average', 'market',
-            f'{"above" if p > m200 else "below"} a {"rising" if slope > 0 else "falling"} average', t)
-        add('drawdown', 'S&P 500 fall from its 12-month high', 'market', f'{dd:.1f}%', {'rec'} if dd <= -10 else set())
+            f'{"above" if p > m200 else "below"} a {"rising" if slope > 0 else "falling"} average', t, value=round((p / m200 - 1) * 100, 2))
+        add('drawdown', 'S&P 500 fall from its 12-month high', 'market', f'{dd:.1f}%', {'rec'} if dd <= -10 else set(), value=round(dd, 2))
+        add('ret3m', 'S&P 500, last 3 months', 'market', f'{pct(s, 63):+.1f}%', set(), value=round(pct(s, 63), 2))
         add('higher_low', 'Rebound from the low after a fall', 'market', f'{up_from_low:.0f}% above the 6-month low (deepest fall {deep:.0f}%)',
             {'stab'} if deep <= -15 and up_from_low >= 15 else set())
     if 'spx' in D and 'rsp' in D:
         b = pct(D['rsp'], 63) - pct(D['spx'], 63)
         add('breadth', 'Average share vs big companies, 3 months', 'market', f'{b:+.1f} pts',
-            {'early', 'stab'} if b >= 2 else {'late'} if b <= -2 else set())
+            {'early', 'stab'} if b >= 2 else {'late'} if b <= -2 else set(), value=round(b, 2))
     if 'xly' in D and 'xlp' in D:
         r = pct(D['xlp'], 63) - pct(D['xly'], 63)
         add('defensive', 'Defensive vs cyclical shares, 3 months', 'market', f'{r:+.1f} pts (staples minus discretionary)',
@@ -156,7 +157,7 @@ def signals(D):
     if 'vix' in D:
         v20 = ma(D['vix'], 20); peak = hi(D['vix'], 63)
         add('vix', 'Volatility (VIX), 20-day average', 'market', f'{v20:.1f}',
-            {'rec'} if v20 >= 25 else {'stab'} if peak >= 28 and v20 < 20 else set())
+            {'rec'} if v20 >= 25 else {'stab'} if peak >= 28 and v20 < 20 else set(), value=round(v20, 2))
     if 'hy' in D:
         s = D['hy']; l3, h3, c3 = lo(s, 63), hi(s, 63), chg(s, 63)
         t = set()
@@ -246,7 +247,6 @@ def main(out_path):
     cur = cfg['stage']; nxt = STAGES[(STAGES.index(cur) + 1) % 6]
     trans = {}
     for k in STAGES:
-        if k == cur: continue
         mine = [s for s in S if k in s['towards']]
         n = len([s for s in S if k in SIGNAL_SET.get(s['key'], ())]) or 1
         share = len(mine) / n
@@ -274,7 +274,7 @@ def main(out_path):
                        'first' if run >= 10 else 'watch' if v['share'] >= 1 / 3 else 'none')
     alerts = []
     for k, v in trans.items():
-        if v['status'] != 'none' and v['of'] >= 4:   # too few signals available today to judge
+        if k != cur and v['status'] != 'none' and v['of'] >= 4:   # too few signals available today to judge
             label = {'watch': 'Watch', 'first': 'First switch', 'full': 'Full switch'}[v['status']]
             alerts.append({'key': f'{k}:{v["status"]}', 'level': v['status'], 'text':
                            f'{label}: {NAME[cur]} → {NAME[k]} — {len(v["fired"])} of {v["of"]} signals ({", ".join(v["fired"])})'})
