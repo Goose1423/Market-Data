@@ -2,10 +2,11 @@
  "type": "regime",
  "version": 1,
  "asOf": "2026-12-04",
- "generated": "2026-12-04 14:55 UTC",
+ "generated": "2026-12-04 15:02 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
+ "prev": "mid",
  "stageSet": "2026-12-04",
  "nextInCycle": "rec",
  "signals": [
@@ -15,23 +16,23 @@
    "group": "market",
    "reading": "below a rising average",
    "towards": [],
-   "value": -0.35
+   "value": -0.47
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-6.1%",
+   "reading": "-6.2%",
    "towards": [],
-   "value": -6.11
+   "value": -6.22
   },
   {
    "key": "ret3m",
    "label": "S&P 500, last 3 months",
    "group": "market",
-   "reading": "-4.9%",
+   "reading": "-5.0%",
    "towards": [],
-   "value": -4.89
+   "value": -5.0
   },
   {
    "key": "higher_low",
@@ -45,18 +46,18 @@
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+5.9 pts",
+   "reading": "+6.0 pts",
    "towards": [
     "early",
     "stab"
    ],
-   "value": 5.88
+   "value": 5.96
   },
   {
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+4.8 pts (staples minus discretionary)",
+   "reading": "+5.5 pts (staples minus discretionary)",
    "towards": [
     "rec",
     "slow"
@@ -67,7 +68,7 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-2.0 pts",
+   "reading": "-1.9 pts",
    "towards": [],
    "value": null
   },
@@ -75,7 +76,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+1.9%",
+   "reading": "+1.6%",
    "towards": [],
    "value": null
   },
@@ -85,7 +86,7 @@
    "group": "market",
    "reading": "23.1",
    "towards": [],
-   "value": 23.09
+   "value": 23.11
   },
   {
    "key": "hy",
@@ -101,7 +102,7 @@
    "key": "curve",
    "label": "Yield curve (10-year minus 3-month)",
    "group": "market",
-   "reading": "+0.81 pts",
+   "reading": "+0.80 pts",
    "towards": [],
    "value": null
   },
@@ -238,7 +239,7 @@
   "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
  },
  "errors": [
-  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n",
+  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n",
   "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n"
  ],
  "monthly": false,
