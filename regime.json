@@ -1,8 +1,8 @@
 {
  "type": "regime",
  "version": 1,
- "asOf": "2026-12-03",
- "generated": "2026-12-04 14:20 UTC",
+ "asOf": "2026-12-04",
+ "generated": "2026-12-04 14:41 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -13,31 +13,28 @@
    "key": "trend",
    "label": "S&P 500 against its 200-day average",
    "group": "market",
-   "reading": "above a rising average",
-   "towards": [
-    "early",
-    "mid"
-   ]
+   "reading": "below a rising average",
+   "towards": []
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-5.3%",
+   "reading": "-6.0%",
    "towards": []
   },
   {
    "key": "higher_low",
    "label": "Rebound from the low after a fall",
    "group": "market",
-   "reading": "7% above the 6-month low (deepest fall -12%)",
+   "reading": "6% above the 6-month low (deepest fall -12%)",
    "towards": []
   },
   {
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+4.4 pts",
+   "reading": "+5.6 pts",
    "towards": [
     "early",
     "stab"
@@ -47,7 +44,7 @@
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+3.9 pts (staples minus discretionary)",
+   "reading": "+4.6 pts (staples minus discretionary)",
    "towards": [
     "rec",
     "slow"
@@ -57,14 +54,14 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-1.5 pts",
+   "reading": "-2.1 pts",
    "towards": []
   },
   {
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+1.7%",
+   "reading": "+2.1%",
    "towards": []
   },
   {
@@ -72,6 +69,29 @@
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
    "reading": "23.1",
+   "towards": []
+  },
+  {
+   "key": "hy",
+   "label": "High-yield bonds vs Treasuries (credit stress)",
+   "group": "market",
+   "reading": "-2.0% over 3 months (-3.2% from the 6-month high)",
+   "towards": [
+    "slow"
+   ]
+  },
+  {
+   "key": "curve",
+   "label": "Yield curve (10-year minus 3-month)",
+   "group": "market",
+   "reading": "+0.83 pts",
+   "towards": []
+  },
+  {
+   "key": "bei",
+   "label": "Inflation-linked vs ordinary Treasuries, 3 months",
+   "group": "market",
+   "reading": "-1.0%",
    "towards": []
   },
   {
@@ -93,34 +113,31 @@
   "early": {
    "name": "Recovery",
    "fired": [
-    "trend",
     "breadth"
    ],
-   "of": 5,
-   "share": 0.4,
+   "of": 6,
+   "share": 0.17,
    "economy": 0,
    "economyOf": 1,
    "next": false,
    "daysHeld": 0,
-   "status": "watch"
+   "status": "none"
   },
   "mid": {
    "name": "Expansion",
-   "fired": [
-    "trend"
-   ],
+   "fired": [],
    "of": 2,
-   "share": 0.5,
+   "share": 0.0,
    "economy": 0,
    "economyOf": 0,
    "next": false,
-   "daysHeld": 1,
-   "status": "watch"
+   "daysHeld": 0,
+   "status": "none"
   },
   "late": {
    "name": "Late expansion",
    "fired": [],
-   "of": 3,
+   "of": 4,
    "share": 0.0,
    "economy": 0,
    "economyOf": 1,
@@ -133,8 +150,8 @@
    "fired": [
     "defensive"
    ],
-   "of": 4,
-   "share": 0.25,
+   "of": 5,
+   "share": 0.2,
    "economy": 0,
    "economyOf": 0,
    "next": true,
@@ -146,8 +163,8 @@
    "fired": [
     "breadth"
    ],
-   "of": 4,
-   "share": 0.25,
+   "of": 6,
+   "share": 0.17,
    "economy": 0,
    "economyOf": 1,
    "next": false,
@@ -155,44 +172,17 @@
    "status": "none"
   }
  },
- "alerts": [
-  {
-   "key": "early:watch",
-   "level": "watch",
-   "text": "Watch: Slowdown → Recovery — 2 of 5 signals (trend, breadth)"
-  },
-  {
-   "key": "mid:watch",
-   "level": "watch",
-   "text": "Watch: Slowdown → Expansion — 1 of 2 signals (trend)"
-  }
- ],
- "newAlerts": [
-  {
-   "key": "early:watch",
-   "level": "watch",
-   "text": "Watch: Slowdown → Recovery — 2 of 5 signals (trend, breadth)"
-  },
-  {
-   "key": "mid:watch",
-   "level": "watch",
-   "text": "Watch: Slowdown → Expansion — 1 of 2 signals (trend)"
-  }
- ],
+ "alerts": [],
+ "newAlerts": [],
  "blackrock": {
   "edition": "2026-11-16",
   "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
  },
  "errors": [
-  "hy: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "curve: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "bei: https://fred.stlouisfed.org/graph/fredgraph.csv?id=T5YIE: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "sahm: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "unrate: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "core: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n",
-  "ff: https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)\n"
+  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n",
+  "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n",
+  "unrate: could not convert string to float: '-'",
+  "core: could not convert string to float: '-'"
  ],
  "monthly": false,
  "note": "Signals from market and public economic data. BlackRock is context only and is not counted."
