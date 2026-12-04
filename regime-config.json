@@ -1,0 +1,10 @@
+{
+ "_note": "The phase we are in now, set by the adviser (updated by hand or by Claude when the adviser changes the call). BlackRock is context only.",
+ "stage": "slow",
+ "overlay": "Stagflation",
+ "set": "2026-12-04",
+ "blackrock": {
+  "edition": "2026-11-16",
+  "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
+ }
+}
