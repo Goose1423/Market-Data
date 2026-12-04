@@ -288,7 +288,7 @@ def main(out_path):
     hist['days'] = days
     out = {'type': 'regime', 'version': 1, 'asOf': today,
            'generated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
-           'stage': cur, 'stageName': NAME[cur], 'overlay': cfg.get('overlay'), 'stageSet': cfg.get('set'),
+           'stage': cur, 'stageName': NAME[cur], 'overlay': cfg.get('overlay'), 'prev': cfg.get('prev'), 'stageSet': cfg.get('set'),
            'nextInCycle': nxt, 'signals': S, 'transitions': trans, 'alerts': alerts, 'newAlerts': new,
            'blackrock': cfg.get('blackrock'), 'errors': errors, 'monthly': monthly,
            'note': 'Signals from market and public economic data. BlackRock is context only and is not counted.'}

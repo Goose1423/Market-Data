@@ -1,6 +1,7 @@
 {
  "_note": "The phase we are in now, set by the adviser (updated by hand or by Claude when the adviser changes the call). BlackRock is context only.",
  "stage": "slow",
+ "prev": "mid",
  "overlay": "Stagflation",
  "set": "2026-12-04",
  "blackrock": {
