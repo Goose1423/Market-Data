@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Work out the signals (three tries)
         id: run
+        env:
+          FRED_KEY: ${{ secrets.FRED_KEY }}
         run: |
           for i in 1 2 3; do
             python3 regime_fetch.py regime.json && break

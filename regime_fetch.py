@@ -22,9 +22,9 @@ NAME = {'early': 'Recovery', 'mid': 'Expansion', 'late': 'Late expansion', 'slow
         'rec': 'Contraction', 'stab': 'Stabilisation'}
 HIST = 'regime-history.json'
 
-def curl(url, tries=3):
+def curl(url, tries=3, wait=60):
     for i in range(tries):
-        r = subprocess.run(['curl', '-sSL', '--http1.1', '-A', 'Mozilla/5.0', '--max-time', '60', url], capture_output=True, text=True)
+        r = subprocess.run(['curl', '-sSL', '--http1.1', '-A', 'Mozilla/5.0', '--max-time', str(wait), url], capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout
         time.sleep(3 + 4 * i)
@@ -42,12 +42,32 @@ def yahoo(sym, rng='5y'):
     return sorted(out.items())
 
 def fred(sid):
-    txt = curl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + sid)
-    rows = list(csv.reader(io.StringIO(txt)))[1:]
-    out = [(r[0], float(r[1])) for r in rows if len(r) > 1 and r[1] not in ('.', '')]
+    """FRED (St. Louis Fed). With the free API key in the FRED_KEY secret the official API is used;
+    without it, one quick try of the public CSV (FRED often refuses those from GitHub's servers)."""
+    key = os.environ.get('FRED_KEY')
+    if key:
+        d = json.loads(curl(f'https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={key}&file_type=json&observation_start=2018-01-01'))
+        out = [(o['date'], float(o['value'])) for o in d['observations'] if o['value'] not in ('.', '')]
+    else:
+        txt = curl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + sid, tries=1, wait=25)
+        out = [(r[0], float(r[1])) for r in list(csv.reader(io.StringIO(txt)))[1:] if len(r) > 1 and r[1] not in ('.', '')]
     if len(out) < 12:
         raise RuntimeError(f'{sid}: only {len(out)} values')
     return out
+
+def bls(sid):
+    """US Bureau of Labor Statistics public API (no key): monthly series, last three years."""
+    d = json.loads(curl('https://api.bls.gov/publicAPI/v1/timeseries/data/' + sid))
+    rows = d['Results']['series'][0]['data']
+    out = sorted((f"{r['year']}-{r['period'][1:]}-01", float(r['value'])) for r in rows if r['period'].startswith('M') and r['period'] != 'M13')
+    if len(out) < 12:
+        raise RuntimeError(f'{sid}: only {len(out)} values')
+    return out
+
+def sahm_from(u):
+    """Sahm rule from the unemployment rate: 3-month average minus the lowest 3-month average of the previous 12 months."""
+    a = [(u[i][0], st.mean(v for _, v in u[i - 2:i + 1])) for i in range(2, len(u))]
+    return [(a[i][0], a[i][1] - min(v for _, v in a[i - 12:i])) for i in range(12, len(a))]
 
 def eurostat(dataset, **flt):
     q = '&'.join(f'{k}={v}' for k, v in flt.items())
@@ -75,12 +95,29 @@ def build():
             data[key] = fn(*a, **k)
         except Exception as e:
             errors.append(f'{key}: {e}')
-    for k, sym in [('spx', '^GSPC'), ('rsp', 'RSP'), ('vix', '^VIX'), ('xly', 'XLY'), ('xlp', 'XLP'),
-                   ('gsg', 'GSG'), ('copper', 'HG=F'), ('gold', 'GC=F'), ('brent', 'BZ=F'), ('tnx', '^TNX'), ('eurusd', 'EURUSD=X')]:
+    for k, sym in [('spx', '^GSPC'), ('rsp', 'RSP'), ('vix', '^VIX'), ('xly', 'XLY'), ('xlp', 'XLP'), ('gsg', 'GSG'),
+                   ('copper', 'HG=F'), ('gold', 'GC=F'), ('brent', 'BZ=F'), ('tnx', '^TNX'), ('irx', '^IRX'), ('eurusd', 'EURUSD=X'),
+                   ('hyg', 'HYG'), ('ief', 'IEF'), ('tip', 'TIP')]:
         get(k, yahoo, sym)
     for k, sid in [('hy', 'BAMLH0A0HYM2'), ('curve', 'T10Y3M'), ('bei', 'T5YIE'), ('claims', 'ICSA'), ('sahm', 'SAHMREALTIME'),
                    ('unrate', 'UNRATE'), ('core', 'CPILFESL'), ('cfnai', 'CFNAI'), ('ff', 'DFF')]:
-        get(k, fred, sid)
+        if os.environ.get('FRED_KEY') or k in ('claims', 'cfnai'):
+            get(k, fred, sid)
+    # without FRED: the same measures from market prices and the BLS
+    def ratio(a, b):
+        m = dict(D2[b]); return [(d, v / m[d]) for d, v in D2[a] if d in m]
+    D2 = data
+    if 'curve' not in data and 'tnx' in data and 'irx' in data:
+        m = dict(data['irx']); data['curve'] = [(d, v - m[d]) for d, v in data['tnx'] if d in m]
+    if 'hy' not in data and 'hyg' in data and 'ief' in data:
+        data['credit'] = ratio('hyg', 'ief')
+    if 'bei' not in data and 'tip' in data and 'ief' in data:
+        data['infl_mkt'] = ratio('tip', 'ief')
+    if 'unrate' not in data: get('unrate', bls, 'LNS14000000')
+    if 'core' not in data: get('core', bls, 'CUSR0000SA0L1E')
+    if 'sahm' not in data and 'unrate' in data:
+        try: data['sahm'] = sahm_from(data['unrate'])
+        except Exception as e: errors.append(f'sahm: {e}')
     get('esi', eurostat, 'ei_bssi_m_r2', geo='EA20', indic='BS-ESI-I', s_adj='SA')
     get('hicp', eurostat, 'prc_hicp_manr', geo='EA', coicop='TOT_X_NRG_FOOD')
     return data, errors
@@ -127,6 +164,13 @@ def signals(D):
         elif last(s) - lo(s, 126) >= 0.5: t.add('slow')
         if h3 - last(s) >= 0.75 and h3 >= 4.5: t.add('stab')
         add('hy', 'High-yield credit spread', 'market', f'{last(s):.2f}% ({c3:+.2f} over 3 months)', t)
+    if 'hy' not in D and 'credit' in D:
+        c3 = pct(D['credit'], 63); c1w = pct(D['credit'], 5); fall = (last(D['credit']) / hi(D['credit'], 126) - 1) * 100
+        t = set()
+        if c3 <= -4: t.add('rec')
+        elif fall <= -2: t.add('slow')
+        if (last(D['credit']) / lo(D['credit'], 63) - 1) * 100 >= 3 and lo(D['credit'], 63) / hi(D['credit'], 252) <= 0.95: t.add('stab')
+        add('hy', 'High-yield bonds vs Treasuries (credit stress)', 'market', f'{c3:+.1f}% over 3 months ({fall:+.1f}% from the 6-month high)', t)
     if 'curve' in D:
         s = D['curve']; c = last(s); was_neg = lo(s, 252) < 0
         t = set()
@@ -136,6 +180,9 @@ def signals(D):
     if 'bei' in D:
         c = chg(D['bei'], 63)
         add('bei', 'US inflation expectations (5-year), 3-month change', 'market', f'{last(D["bei"]):.2f}% ({c:+.2f})', {'late'} if c >= 0.3 else set())
+    if 'bei' not in D and 'infl_mkt' in D:
+        c = pct(D['infl_mkt'], 63)
+        add('bei', 'Inflation-linked vs ordinary Treasuries, 3 months', 'market', f'{c:+.1f}%', {'late'} if c >= 1.5 else set())
     # economy (weekly / monthly)
     if 'claims' in D:
         s = D['claims'][-60:]; a4 = st.mean(v for _, v in s[-4:]); low = min(st.mean(v for _, v in s[i - 4:i]) for i in range(4, len(s) + 1))
@@ -181,6 +228,7 @@ def sharp(D):
     def w(s): return s[-6][1] if len(s) > 6 else s[0][1]
     if 'spx' in D and (r := (last(D['spx']) / w(D['spx']) - 1) * 100) <= -5: A.append(f'S&P 500 down {r:.1f}% in a week')
     if 'vix' in D and (last(D['vix']) >= 30 or last(D['vix']) - w(D['vix']) >= 10): A.append(f'VIX at {last(D["vix"]):.1f} (a week ago {w(D["vix"]):.1f})')
+    if 'credit' in D and (r := (last(D['credit']) / w(D['credit']) - 1) * 100) <= -2: A.append(f'High-yield bonds {r:.1f}% against Treasuries in a week')
     if 'hy' in D and (c := last(D['hy']) - w(D['hy'])) >= 0.5: A.append(f'High-yield spreads up {c:.2f} pts in a week, to {last(D["hy"]):.2f}%')
     if 'tnx' in D and abs(c := last(D['tnx']) - w(D['tnx'])) >= 0.4: A.append(f'US 10-year yield {c:+.2f} pts in a week, to {last(D["tnx"]):.2f}%')
     if 'brent' in D and abs(r := (last(D['brent']) / w(D['brent']) - 1) * 100) >= 15: A.append(f'Brent oil {r:+.0f}% in a week')
