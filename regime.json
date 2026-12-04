@@ -2,7 +2,7 @@
  "type": "regime",
  "version": 1,
  "asOf": "2026-12-04",
- "generated": "2026-12-04 14:41 UTC",
+ "generated": "2026-12-04 14:42 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -20,7 +20,7 @@
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-6.0%",
+   "reading": "-5.9%",
    "towards": []
   },
   {
@@ -44,7 +44,7 @@
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+4.6 pts (staples minus discretionary)",
+   "reading": "+4.5 pts (staples minus discretionary)",
    "towards": [
     "rec",
     "slow"
@@ -54,14 +54,14 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-2.1 pts",
+   "reading": "-2.0 pts",
    "towards": []
   },
   {
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+2.1%",
+   "reading": "+2.0%",
    "towards": []
   },
   {
@@ -75,7 +75,7 @@
    "key": "hy",
    "label": "High-yield bonds vs Treasuries (credit stress)",
    "group": "market",
-   "reading": "-2.0% over 3 months (-3.2% from the 6-month high)",
+   "reading": "-2.0% over 3 months (-3.1% from the 6-month high)",
    "towards": [
     "slow"
    ]
@@ -92,6 +92,27 @@
    "label": "Inflation-linked vs ordinary Treasuries, 3 months",
    "group": "market",
    "reading": "-1.0%",
+   "towards": []
+  },
+  {
+   "key": "sahm",
+   "label": "Sahm rule (unemployment vs its low)",
+   "group": "economy",
+   "reading": "-0.03 pts",
+   "towards": []
+  },
+  {
+   "key": "core",
+   "label": "US core inflation (6 months, a year)",
+   "group": "economy",
+   "reading": "2.7% (12 months 2.9%)",
+   "towards": []
+  },
+  {
+   "key": "unrate",
+   "label": "US unemployment, 3-month vs 12-month average",
+   "group": "economy",
+   "reading": "4.0% (-0.12)",
    "towards": []
   },
   {
@@ -126,10 +147,10 @@
   "mid": {
    "name": "Expansion",
    "fired": [],
-   "of": 2,
+   "of": 3,
    "share": 0.0,
    "economy": 0,
-   "economyOf": 0,
+   "economyOf": 1,
    "next": false,
    "daysHeld": 0,
    "status": "none"
@@ -137,10 +158,10 @@
   "late": {
    "name": "Late expansion",
    "fired": [],
-   "of": 4,
+   "of": 5,
    "share": 0.0,
    "economy": 0,
-   "economyOf": 1,
+   "economyOf": 2,
    "next": false,
    "daysHeld": 0,
    "status": "none"
@@ -150,10 +171,10 @@
    "fired": [
     "defensive"
    ],
-   "of": 5,
-   "share": 0.2,
+   "of": 6,
+   "share": 0.17,
    "economy": 0,
-   "economyOf": 0,
+   "economyOf": 1,
    "next": true,
    "daysHeld": 0,
    "status": "none"
@@ -180,9 +201,7 @@
  },
  "errors": [
   "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n",
-  "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n",
-  "unrate: could not convert string to float: '-'",
-  "core: could not convert string to float: '-'"
+  "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n"
  ],
  "monthly": false,
  "note": "Signals from market and public economic data. BlackRock is context only and is not counted."
