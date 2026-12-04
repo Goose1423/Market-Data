@@ -59,7 +59,7 @@ def bls(sid):
     """US Bureau of Labor Statistics public API (no key): monthly series, last three years."""
     d = json.loads(curl('https://api.bls.gov/publicAPI/v1/timeseries/data/' + sid))
     rows = d['Results']['series'][0]['data']
-    out = sorted((f"{r['year']}-{r['period'][1:]}-01", float(r['value'])) for r in rows if r['period'].startswith('M') and r['period'] != 'M13')
+    out = sorted((f"{r['year']}-{r['period'][1:]}-01", float(r['value'])) for r in rows if r['period'].startswith('M') and r['period'] != 'M13' and r['value'].replace('.', '', 1).isdigit())
     if len(out) < 12:
         raise RuntimeError(f'{sid}: only {len(out)} values')
     return out
