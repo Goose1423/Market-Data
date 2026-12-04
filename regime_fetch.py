@@ -24,7 +24,7 @@ HIST = 'regime-history.json'
 
 def curl(url, tries=3):
     for i in range(tries):
-        r = subprocess.run(['curl', '-sSL', '-A', 'Mozilla/5.0', '--max-time', '60', url], capture_output=True, text=True)
+        r = subprocess.run(['curl', '-sSL', '--http1.1', '-A', 'Mozilla/5.0', '--max-time', '60', url], capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout
         time.sleep(3 + 4 * i)
@@ -226,7 +226,7 @@ def main(out_path):
                        'first' if run >= 10 else 'watch' if v['share'] >= 1 / 3 else 'none')
     alerts = []
     for k, v in trans.items():
-        if v['status'] != 'none':
+        if v['status'] != 'none' and v['of'] >= 4:   # too few signals available today to judge
             label = {'watch': 'Watch', 'first': 'First switch', 'full': 'Full switch'}[v['status']]
             alerts.append({'key': f'{k}:{v["status"]}', 'level': v['status'], 'text':
                            f'{label}: {NAME[cur]} → {NAME[k]} — {len(v["fired"])} of {v["of"]} signals ({", ".join(v["fired"])})'})
