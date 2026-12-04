@@ -2,7 +2,7 @@
  "type": "regime",
  "version": 1,
  "asOf": "2026-12-04",
- "generated": "2026-12-04 14:42 UTC",
+ "generated": "2026-12-04 14:55 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -14,120 +14,144 @@
    "label": "S&P 500 against its 200-day average",
    "group": "market",
    "reading": "below a rising average",
-   "towards": []
+   "towards": [],
+   "value": -0.35
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-5.9%",
-   "towards": []
+   "reading": "-6.1%",
+   "towards": [],
+   "value": -6.11
+  },
+  {
+   "key": "ret3m",
+   "label": "S&P 500, last 3 months",
+   "group": "market",
+   "reading": "-4.9%",
+   "towards": [],
+   "value": -4.89
   },
   {
    "key": "higher_low",
    "label": "Rebound from the low after a fall",
    "group": "market",
    "reading": "6% above the 6-month low (deepest fall -12%)",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+5.6 pts",
+   "reading": "+5.9 pts",
    "towards": [
     "early",
     "stab"
-   ]
+   ],
+   "value": 5.88
   },
   {
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+4.5 pts (staples minus discretionary)",
+   "reading": "+4.8 pts (staples minus discretionary)",
    "towards": [
     "rec",
     "slow"
-   ]
+   ],
+   "value": null
   },
   {
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
    "reading": "-2.0 pts",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+2.0%",
-   "towards": []
+   "reading": "+1.9%",
+   "towards": [],
+   "value": null
   },
   {
    "key": "vix",
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
    "reading": "23.1",
-   "towards": []
+   "towards": [],
+   "value": 23.09
   },
   {
    "key": "hy",
    "label": "High-yield bonds vs Treasuries (credit stress)",
    "group": "market",
-   "reading": "-2.0% over 3 months (-3.1% from the 6-month high)",
+   "reading": "-2.0% over 3 months (-3.2% from the 6-month high)",
    "towards": [
     "slow"
-   ]
+   ],
+   "value": null
   },
   {
    "key": "curve",
    "label": "Yield curve (10-year minus 3-month)",
    "group": "market",
-   "reading": "+0.83 pts",
-   "towards": []
+   "reading": "+0.81 pts",
+   "towards": [],
+   "value": null
   },
   {
    "key": "bei",
    "label": "Inflation-linked vs ordinary Treasuries, 3 months",
    "group": "market",
    "reading": "-1.0%",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "sahm",
    "label": "Sahm rule (unemployment vs its low)",
    "group": "economy",
    "reading": "-0.03 pts",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "core",
    "label": "US core inflation (6 months, a year)",
    "group": "economy",
    "reading": "2.7% (12 months 2.9%)",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "unrate",
    "label": "US unemployment, 3-month vs 12-month average",
    "group": "economy",
    "reading": "4.0% (-0.12)",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "esi",
    "label": "Euro-area economic sentiment, 3-month change",
    "group": "economy",
    "reading": "96.7 (+1.0)",
-   "towards": []
+   "towards": [],
+   "value": null
   },
   {
    "key": "hicp",
    "label": "Euro-area core inflation, 3-month change",
    "group": "economy",
    "reading": "2.3% (-0.1)",
-   "towards": []
+   "towards": [],
+   "value": null
   }
  ],
  "transitions": {
@@ -162,6 +186,20 @@
    "share": 0.0,
    "economy": 0,
    "economyOf": 2,
+   "next": false,
+   "daysHeld": 0,
+   "status": "none"
+  },
+  "slow": {
+   "name": "Slowdown",
+   "fired": [
+    "defensive",
+    "hy"
+   ],
+   "of": 9,
+   "share": 0.22,
+   "economy": 0,
+   "economyOf": 4,
    "next": false,
    "daysHeld": 0,
    "status": "none"
