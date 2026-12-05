@@ -2,7 +2,7 @@
  "type": "regime",
  "version": 1,
  "asOf": "2026-12-04",
- "generated": "2026-12-04 15:02 UTC",
+ "generated": "2026-12-05 03:50 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -16,23 +16,23 @@
    "group": "market",
    "reading": "below a rising average",
    "towards": [],
-   "value": -0.47
+   "value": -0.95
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-6.2%",
+   "reading": "-6.7%",
    "towards": [],
-   "value": -6.22
+   "value": -6.67
   },
   {
    "key": "ret3m",
    "label": "S&P 500, last 3 months",
    "group": "market",
-   "reading": "-5.0%",
+   "reading": "-5.5%",
    "towards": [],
-   "value": -5.0
+   "value": -5.46
   },
   {
    "key": "higher_low",
@@ -46,18 +46,18 @@
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+6.0 pts",
+   "reading": "+5.8 pts",
    "towards": [
     "early",
     "stab"
    ],
-   "value": 5.96
+   "value": 5.82
   },
   {
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+5.5 pts (staples minus discretionary)",
+   "reading": "+5.1 pts (staples minus discretionary)",
    "towards": [
     "rec",
     "slow"
@@ -68,7 +68,7 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-1.9 pts",
+   "reading": "-1.1 pts",
    "towards": [],
    "value": null
   },
@@ -76,7 +76,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+1.6%",
+   "reading": "+0.8%",
    "towards": [],
    "value": null
   },
@@ -84,15 +84,15 @@
    "key": "vix",
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
-   "reading": "23.1",
+   "reading": "23.2",
    "towards": [],
-   "value": 23.11
+   "value": 23.19
   },
   {
    "key": "hy",
    "label": "High-yield bonds vs Treasuries (credit stress)",
    "group": "market",
-   "reading": "-2.0% over 3 months (-3.2% from the 6-month high)",
+   "reading": "-2.1% over 3 months (-3.3% from the 6-month high)",
    "towards": [
     "slow"
    ],
@@ -110,7 +110,7 @@
    "key": "bei",
    "label": "Inflation-linked vs ordinary Treasuries, 3 months",
    "group": "market",
-   "reading": "-1.0%",
+   "reading": "-1.1%",
    "towards": [],
    "value": null
   },
@@ -239,7 +239,7 @@
   "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
  },
  "errors": [
-  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n",
+  "claims: https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n",
   "cfnai: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAI: curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n"
  ],
  "monthly": false,
