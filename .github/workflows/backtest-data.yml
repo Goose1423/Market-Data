@@ -1,0 +1,35 @@
+name: Backtest data (one-off)
+# Regime-detection backtest, Stage 1 (7 Dec 2026): pulls 20 years of market prices and first-release
+# economic data into backtest/. Runs when the script or this file changes, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backtest_fetch.py', '.github/workflows/backtest-data.yml']
+permissions:
+  contents: write
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the data
+        env:
+          FRED_KEY: ${{ secrets.FRED_KEY }}
+        run: python3 backtest_fetch.py
+      - name: Save the files
+        run: |
+          git config user.name 'market-data bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git pull --rebase --autostash --quiet || true
+          git add backtest
+          git diff --cached --quiet && { echo 'No change'; exit 0; }
+          git commit -m "Backtest data $(date -u +%Y-%m-%d)"
+          git push
