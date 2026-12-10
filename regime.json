@@ -1,8 +1,8 @@
 {
  "type": "regime",
  "version": 1,
- "asOf": "2026-12-08",
- "generated": "2026-12-09 07:09 UTC",
+ "asOf": "2026-12-09",
+ "generated": "2026-12-10 10:50 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -16,7 +16,7 @@
    "group": "market",
    "reading": "below a rising average",
    "towards": [],
-   "value": -1.54
+   "value": -1.56
   },
   {
    "key": "drawdown",
@@ -24,15 +24,15 @@
    "group": "market",
    "reading": "-7.2%",
    "towards": [],
-   "value": -7.19
+   "value": -7.17
   },
   {
    "key": "ret3m",
    "label": "S&P 500, last 3 months",
    "group": "market",
-   "reading": "-5.0%",
+   "reading": "-4.4%",
    "towards": [],
-   "value": -4.97
+   "value": -4.39
   },
   {
    "key": "higher_low",
@@ -46,18 +46,18 @@
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+6.4 pts",
+   "reading": "+6.8 pts",
    "towards": [
     "early",
     "stab"
    ],
-   "value": 6.43
+   "value": 6.78
   },
   {
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+6.5 pts (staples minus discretionary)",
+   "reading": "+5.7 pts (staples minus discretionary)",
    "towards": [
     "rec",
     "slow"
@@ -68,7 +68,7 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-5.1 pts",
+   "reading": "-8.0 pts",
    "towards": [],
    "value": null
   },
@@ -76,7 +76,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+0.9%",
+   "reading": "+1.2%",
    "towards": [],
    "value": null
   },
@@ -84,15 +84,15 @@
    "key": "vix",
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
-   "reading": "23.5",
+   "reading": "23.8",
    "towards": [],
-   "value": 23.47
+   "value": 23.77
   },
   {
    "key": "hy",
    "label": "High-yield credit spread",
    "group": "market",
-   "reading": "3.63% (+0.92 over 3 months)",
+   "reading": "3.60% (+0.90 over 3 months)",
    "towards": [
     "slow"
    ],
@@ -102,7 +102,7 @@
    "key": "curve",
    "label": "Yield curve (10-year minus 3-month)",
    "group": "market",
-   "reading": "+0.64 pts",
+   "reading": "+0.54 pts",
    "towards": [],
    "value": null
   },
@@ -110,7 +110,7 @@
    "key": "bei",
    "label": "US inflation expectations (5-year), 3-month change",
    "group": "market",
-   "reading": "2.13% (-0.24)",
+   "reading": "2.14% (-0.26)",
    "towards": [],
    "value": null
   },
