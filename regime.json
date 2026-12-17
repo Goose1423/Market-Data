@@ -1,8 +1,8 @@
 {
  "type": "regime",
  "version": 1,
- "asOf": "2026-12-14",
- "generated": "2026-12-16 09:58 UTC",
+ "asOf": "2026-12-16",
+ "generated": "2026-12-17 02:49 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -16,25 +16,25 @@
    "group": "market",
    "reading": "below a rising average",
    "towards": [],
-   "value": -5.29
+   "value": -5.44
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-10.7%",
+   "reading": "-10.8%",
    "towards": [
     "rec"
    ],
-   "value": -10.67
+   "value": -10.81
   },
   {
    "key": "ret3m",
    "label": "S&P 500, last 3 months",
    "group": "market",
-   "reading": "-7.9%",
+   "reading": "-8.7%",
    "towards": [],
-   "value": -7.92
+   "value": -8.69
   },
   {
    "key": "higher_low",
@@ -48,26 +48,29 @@
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+6.2 pts",
+   "reading": "+6.7 pts",
    "towards": [
     "early",
     "stab"
    ],
-   "value": 6.18
+   "value": 6.65
   },
   {
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "+2.3 pts (staples minus discretionary)",
-   "towards": [],
+   "reading": "+3.3 pts (staples minus discretionary)",
+   "towards": [
+    "rec",
+    "slow"
+   ],
    "value": null
   },
   {
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-8.5 pts",
+   "reading": "-5.4 pts",
    "towards": [],
    "value": null
   },
@@ -75,7 +78,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "-3.7%",
+   "reading": "-2.1%",
    "towards": [],
    "value": null
   },
@@ -83,15 +86,15 @@
    "key": "vix",
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
-   "reading": "24.2",
+   "reading": "24.3",
    "towards": [],
-   "value": 24.23
+   "value": 24.25
   },
   {
    "key": "hy",
    "label": "High-yield credit spread",
    "group": "market",
-   "reading": "3.85% (+1.15 over 3 months)",
+   "reading": "3.91% (+1.21 over 3 months)",
    "towards": [
     "rec"
    ],
@@ -101,7 +104,7 @@
    "key": "curve",
    "label": "Yield curve (10-year minus 3-month)",
    "group": "market",
-   "reading": "+0.45 pts",
+   "reading": "+0.51 pts",
    "towards": [],
    "value": null
   },
@@ -109,7 +112,7 @@
    "key": "bei",
    "label": "US inflation expectations (5-year), 3-month change",
    "group": "market",
-   "reading": "2.03% (-0.37)",
+   "reading": "2.07% (-0.34)",
    "towards": [],
    "value": null
   },
@@ -223,10 +226,11 @@
   "slow": {
    "name": "Slowdown",
    "fired": [
+    "defensive",
     "cfnai"
    ],
    "of": 12,
-   "share": 0.08,
+   "share": 0.17,
    "economy": 1,
    "economyOf": 7,
    "next": false,
@@ -237,15 +241,16 @@
    "name": "Contraction",
    "fired": [
     "drawdown",
+    "defensive",
     "hy"
    ],
    "of": 8,
-   "share": 0.25,
+   "share": 0.38,
    "economy": 0,
    "economyOf": 3,
    "next": true,
    "daysHeld": 0,
-   "status": "none"
+   "status": "watch"
   },
   "stab": {
    "name": "Stabilisation",
@@ -261,8 +266,20 @@
    "status": "none"
   }
  },
- "alerts": [],
- "newAlerts": [],
+ "alerts": [
+  {
+   "key": "rec:watch",
+   "level": "watch",
+   "text": "Watch: Slowdown → Contraction — 3 of 8 signals (drawdown, defensive, hy)"
+  }
+ ],
+ "newAlerts": [
+  {
+   "key": "rec:watch",
+   "level": "watch",
+   "text": "Watch: Slowdown → Contraction — 3 of 8 signals (drawdown, defensive, hy)"
+  }
+ ],
  "blackrock": {
   "edition": "2026-11-16",
   "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
