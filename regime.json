@@ -1,8 +1,8 @@
 {
  "type": "regime",
  "version": 1,
- "asOf": "2026-12-16",
- "generated": "2026-12-17 02:49 UTC",
+ "asOf": "2026-12-17",
+ "generated": "2026-12-18 01:46 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -16,31 +16,29 @@
    "group": "market",
    "reading": "below a rising average",
    "towards": [],
-   "value": -5.44
+   "value": -2.45
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-10.8%",
-   "towards": [
-    "rec"
-   ],
-   "value": -10.81
+   "reading": "-8.0%",
+   "towards": [],
+   "value": -7.96
   },
   {
    "key": "ret3m",
    "label": "S&P 500, last 3 months",
    "group": "market",
-   "reading": "-8.7%",
+   "reading": "-5.9%",
    "towards": [],
-   "value": -8.69
+   "value": -5.93
   },
   {
    "key": "higher_low",
    "label": "Rebound from the low after a fall",
    "group": "market",
-   "reading": "1% above the 6-month low (deepest fall -12%)",
+   "reading": "4% above the 6-month low (deepest fall -12%)",
    "towards": [],
    "value": null
   },
@@ -48,12 +46,12 @@
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+6.7 pts",
+   "reading": "+3.9 pts",
    "towards": [
     "early",
     "stab"
    ],
-   "value": 6.65
+   "value": 3.89
   },
   {
    "key": "defensive",
@@ -70,7 +68,7 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-5.4 pts",
+   "reading": "-8.2 pts",
    "towards": [],
    "value": null
   },
@@ -78,7 +76,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "-2.1%",
+   "reading": "-1.6%",
    "towards": [],
    "value": null
   },
@@ -86,15 +84,15 @@
    "key": "vix",
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
-   "reading": "24.3",
+   "reading": "23.8",
    "towards": [],
-   "value": 24.25
+   "value": 23.85
   },
   {
    "key": "hy",
    "label": "High-yield credit spread",
    "group": "market",
-   "reading": "3.91% (+1.21 over 3 months)",
+   "reading": "3.89% (+1.21 over 3 months)",
    "towards": [
     "rec"
    ],
@@ -104,7 +102,7 @@
    "key": "curve",
    "label": "Yield curve (10-year minus 3-month)",
    "group": "market",
-   "reading": "+0.51 pts",
+   "reading": "+0.59 pts",
    "towards": [],
    "value": null
   },
@@ -112,7 +110,7 @@
    "key": "bei",
    "label": "US inflation expectations (5-year), 3-month change",
    "group": "market",
-   "reading": "2.07% (-0.34)",
+   "reading": "2.11% (-0.24)",
    "towards": [],
    "value": null
   },
@@ -120,8 +118,10 @@
    "key": "claims",
    "label": "US jobless claims vs their 12-month low",
    "group": "economy",
-   "reading": "+0% (4-week average 192k)",
-   "towards": [],
+   "reading": "+0% (4-week average 187k)",
+   "towards": [
+    "stab"
+   ],
    "value": null
   },
   {
@@ -240,46 +240,34 @@
   "rec": {
    "name": "Contraction",
    "fired": [
-    "drawdown",
     "defensive",
     "hy"
    ],
    "of": 8,
-   "share": 0.38,
+   "share": 0.25,
    "economy": 0,
    "economyOf": 3,
    "next": true,
    "daysHeld": 0,
-   "status": "watch"
+   "status": "none"
   },
   "stab": {
    "name": "Stabilisation",
    "fired": [
-    "breadth"
+    "breadth",
+    "claims"
    ],
    "of": 9,
-   "share": 0.11,
-   "economy": 0,
+   "share": 0.22,
+   "economy": 1,
    "economyOf": 4,
    "next": false,
    "daysHeld": 0,
    "status": "none"
   }
  },
- "alerts": [
-  {
-   "key": "rec:watch",
-   "level": "watch",
-   "text": "Watch: Slowdown → Contraction — 3 of 8 signals (drawdown, defensive, hy)"
-  }
- ],
- "newAlerts": [
-  {
-   "key": "rec:watch",
-   "level": "watch",
-   "text": "Watch: Slowdown → Contraction — 3 of 8 signals (drawdown, defensive, hy)"
-  }
- ],
+ "alerts": [],
+ "newAlerts": [],
  "blackrock": {
   "edition": "2026-11-16",
   "summary": "Tactical positions unchanged: neutral on all developed-market equities (the US was cut from overweight last month) and overweight emerging-market equities. Interest rates expected to stay higher for longer."
