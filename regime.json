@@ -1,8 +1,8 @@
 {
  "type": "regime",
  "version": 1,
- "asOf": "2026-12-28",
- "generated": "2026-12-29 04:25 UTC",
+ "asOf": "2026-12-29",
+ "generated": "2026-12-30 03:00 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -14,34 +14,31 @@
    "key": "trend",
    "label": "S&P 500 against its 200-day average",
    "group": "market",
-   "reading": "above a rising average",
-   "towards": [
-    "early",
-    "mid"
-   ],
-   "value": 0.32
+   "reading": "below a rising average",
+   "towards": [],
+   "value": -0.07
   },
   {
    "key": "drawdown",
    "label": "S&P 500 fall from its 12-month high",
    "group": "market",
-   "reading": "-5.1%",
+   "reading": "-5.4%",
    "towards": [],
-   "value": -5.12
+   "value": -5.44
   },
   {
    "key": "ret3m",
    "label": "S&P 500, last 3 months",
    "group": "market",
-   "reading": "-3.4%",
+   "reading": "-3.6%",
    "towards": [],
-   "value": -3.45
+   "value": -3.62
   },
   {
    "key": "higher_low",
    "label": "Rebound from the low after a fall",
    "group": "market",
-   "reading": "8% above the 6-month low (deepest fall -12%)",
+   "reading": "7% above the 6-month low (deepest fall -12%)",
    "towards": [],
    "value": null
   },
@@ -49,18 +46,18 @@
    "key": "breadth",
    "label": "Average share vs big companies, 3 months",
    "group": "market",
-   "reading": "+7.2 pts",
+   "reading": "+7.4 pts",
    "towards": [
     "early",
     "stab"
    ],
-   "value": 7.25
+   "value": 7.38
   },
   {
    "key": "defensive",
    "label": "Defensive vs cyclical shares, 3 months",
    "group": "market",
-   "reading": "-0.2 pts (staples minus discretionary)",
+   "reading": "+0.5 pts (staples minus discretionary)",
    "towards": [],
    "value": null
   },
@@ -68,7 +65,7 @@
    "key": "commod",
    "label": "Commodities vs shares, 3 months",
    "group": "market",
-   "reading": "-8.2 pts",
+   "reading": "-7.5 pts",
    "towards": [],
    "value": null
   },
@@ -76,7 +73,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "-3.9%",
+   "reading": "-2.0%",
    "towards": [],
    "value": null
   },
@@ -84,15 +81,15 @@
    "key": "vix",
    "label": "Volatility (VIX), 20-day average",
    "group": "market",
-   "reading": "20.3",
+   "reading": "20.0",
    "towards": [],
-   "value": 20.34
+   "value": 20.02
   },
   {
    "key": "hy",
    "label": "High-yield credit spread",
    "group": "market",
-   "reading": "3.53% (+0.51 over 3 months)",
+   "reading": "3.52% (+0.44 over 3 months)",
    "towards": [
     "slow"
    ],
@@ -102,7 +99,7 @@
    "key": "curve",
    "label": "Yield curve (10-year minus 3-month)",
    "group": "market",
-   "reading": "+0.54 pts",
+   "reading": "+0.60 pts",
    "towards": [],
    "value": null
   },
@@ -110,7 +107,7 @@
    "key": "bei",
    "label": "US inflation expectations (5-year), 3-month change",
    "group": "market",
-   "reading": "2.17% (-0.16)",
+   "reading": "2.16% (-0.18)",
    "towards": [],
    "value": null
   },
@@ -189,11 +186,10 @@
   "early": {
    "name": "Recovery",
    "fired": [
-    "trend",
     "breadth"
    ],
    "of": 7,
-   "share": 0.29,
+   "share": 0.14,
    "economy": 0,
    "economyOf": 2,
    "next": false,
@@ -202,11 +198,9 @@
   },
   "mid": {
    "name": "Expansion",
-   "fired": [
-    "trend"
-   ],
+   "fired": [],
    "of": 4,
-   "share": 0.25,
+   "share": 0.0,
    "economy": 0,
    "economyOf": 2,
    "next": false,
