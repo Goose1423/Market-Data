@@ -2,7 +2,7 @@
  "type": "regime",
  "version": 1,
  "asOf": "2026-12-31",
- "generated": "2027-01-01 03:16 UTC",
+ "generated": "2027-01-02 02:55 UTC",
  "stage": "slow",
  "stageName": "Slowdown",
  "overlay": "Stagflation",
@@ -73,7 +73,7 @@
    "key": "copper_gold",
    "label": "Copper vs gold, 3 months",
    "group": "market",
-   "reading": "+8.9%",
+   "reading": "+7.8%",
    "towards": [],
    "value": null
   },
